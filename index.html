@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wie ben ik?</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #1a1a1a;
+            color: white;
+            font-family: sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #display-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .naam {
+            font-size: 15vw;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 20px;
+        }
+
+        .timer-tekst {
+            font-size: 2rem;
+            color: #f1c40f;
+        }
+
+        .countdown {
+            font-size: 8rem;
+            font-weight: bold;
+        }
+
+        button {
+            margin-bottom: 50px;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        button:active {
+            background-color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="display-area">
+        <div id="start-content">
+            <h1>Wie ben ik?</h1>
+            <button onclick="prepareNextRound()">START HET SPEL</button>
+        </div>
+    </div>
+
+    <script>
+        const namen = ["Henoch", "Nola", "Michaël", "Sara", "Octavia", "Daniël", "Astrid", "Aaron", "Norah", "David", "Annemieke", "Tommi", "Bob", "Hadassa", "Peter", "Ayrin", "Rhoan", "Salomo", "Jacqueline", "Elijah", "Ilanah", "Mesach", "Claudia", "Dewi", "Yara", "Maarten", "Merel", "Josephine", "Eveline", "Matthuschka", "Samuel", "Stefan", "Ayik", "Gabriël", "Charlotte", "Annemie", "Nel", "René"];
+        
+        let resterendeNamen = [...namen];
+        const displayArea = document.getElementById('display-area');
+
+        function prepareNextRound() {
+            if (resterendeNamen.length === 0) {
+                displayArea.innerHTML = "<h1>Alle namen zijn geweest!</h1><button onclick='resetGame()'>Opnieuw beginnen</button>";
+                return;
+            }
+
+            let seconden = 5;
+            displayArea.innerHTML = `
+                <div class="timer-tekst">Hou de mobiel nu voor je voorhoofd!</div>
+                <div class="countdown" id="timer">${seconden}</div>
+            `;
+
+            const interval = setInterval(() => {
+                seconden--;
+                document.getElementById('timer').innerText = seconden;
+                if (seconden <= 0) {
+                    clearInterval(interval);
+                    showName();
+                }
+            }, 1000);
+        }
+
+        function showName() {
+            const randomIndex = Math.floor(Math.random() * resterendeNamen.length);
+            const gekozenNaam = resterendeNamen.splice(randomIndex, 1)[0];
+
+            displayArea.innerHTML = `
+                <div class="naam">${gekozenNaam}</div>
+                <button onclick="prepareNextRound()">VOLGENDE NAAM</button>
+            `;
+        }
+
+        function resetGame() {
+            resterendeNamen = [...namen];
+            prepareNextRound();
+        }
+    </script>
+</body>
+</html>
